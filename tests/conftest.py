@@ -81,10 +81,8 @@ def columns_with_nulls() -> dict[str, list[Any]]:
 
 @pytest.fixture
 def df_eager() -> pl.DataFrame:
-    return pl.DataFrame(
-        {
-            "a": [1, 2, 3, 4, 5],
-            "b": [1, 2, 3, 4, 5],
-            "c": [1, 2, 3, 4, 5],
-        }
-    )
+    return pl.DataFrame({
+        "a": [1, 2, 3, 4, 5],
+        "b": [1, 2, 3, 4, 5],
+        "c": [1, 2, 3, 4, 5],
+    })
