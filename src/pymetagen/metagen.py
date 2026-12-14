@@ -329,13 +329,11 @@ class MetaGen:
                     "std": MetaGenMetadataColumn.STD,
                 }
             )
-            .astype(
-                {
-                    MetaGenMetadataColumn.NUMBER_NULLS: int,
-                    MetaGenMetadataColumn.MIN: str,
-                    MetaGenMetadataColumn.MAX: str,
-                }
-            )
+            .astype({
+                MetaGenMetadataColumn.NUMBER_NULLS: int,
+                MetaGenMetadataColumn.MIN: str,
+                MetaGenMetadataColumn.MAX: str,
+            })
             .to_dict()
         )
 
@@ -654,11 +652,9 @@ class MetaGen:
         """
         Preview a data.
         """
-        (
-            subprocess.run(
-                ["qlmanage", "-p", outpath],
-                stdout=subprocess.PIPE,
-            )
+        subprocess.run(
+            ["qlmanage", "-p", outpath],
+            stdout=subprocess.PIPE,
         )
 
     def _filter_by_sql_query(
